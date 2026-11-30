@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2026-12-01
+### 修复
+- `update_skills.sh`：升级 baw 后原来把包装器 cp 到 node_modules/.bin/baw（它是指向 dist/index.js 的软链），会把 CLI 本体覆盖成包装器，导致自检必败并回滚、回滚后 CLI 仍是坏的。现不再覆盖，自检直接走 baw-wrapper.sh，回滚时同步还原 package.json，备份目录先清再建。
+### 变更
+- baw 升级到 1.12.1（自检通过）。
+
 ## 2026-11-02
 ### 修复
 - `minters.py`：Agent ID 铸造钱包数读失败被当成「不足 100」。根因是段长 10000 块超过节点 5000 块上限；改为 publicnode 4000 块/段（429 退避）+ 48.club 500 块/段兜底，逐段落盘缓存；读不到返回 `status: unknown`，不再返回 None。

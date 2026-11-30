@@ -15,7 +15,3 @@ __pycache__/
 .venv/
 .env
 secrets.json
-monitor/verify_cache.json
-monitor/verified_fp.json
-monitor/discover_out/
-unsellable.json

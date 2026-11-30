@@ -16,10 +16,9 @@ elif [ -f $S/manifest.json ]; then touch $S/manifest.json; fi
 # 3. baw CLI
 cd $W/baw; lb=$(node -p "require('./node_modules/@binance/agentic-wallet/package.json').version"); rb=$(npm view @binance/agentic-wallet version 2>/dev/null)
 if [ -n "$rb" ] && [ "$rb" != "$lb" ]; then
-  cp -a node_modules/@binance/agentic-wallet /tmp/baw_backup_$lb
+  rm -rf /tmp/baw_backup_$lb; cp -a node_modules/@binance/agentic-wallet /tmp/baw_backup_$lb
   npm_config_cache=/tmp/npmcache npm install -q @binance/agentic-wallet@$rb --no-audit --no-fund >/dev/null 2>&1
-  cp $W/baw/baw-wrapper.sh node_modules/.bin/baw; chmod +x node_modules/.bin/baw
-  if HOME=$W/baw/accounts/$MAIN timeout 60 node_modules/.bin/baw wallet status --json | grep -q '"success": *true'; then out="$out baw $lb→$rb;"
-  else rm -rf node_modules/@binance/agentic-wallet && cp -a /tmp/baw_backup_$lb node_modules/@binance/agentic-wallet; cp baw-wrapper.sh node_modules/.bin/baw; out="$out baw $rb 新版自检失败已回滚到 $lb;"; fi
+  if HOME=$W/baw/accounts/$MAIN timeout 60 bash $W/baw/baw-wrapper.sh wallet status --json | grep -q '"success": *true'; then out="$out baw $lb→$rb;"
+  else rm -rf node_modules/@binance/agentic-wallet && cp -a /tmp/baw_backup_$lb node_modules/@binance/agentic-wallet; npm_config_cache=/tmp/npmcache npm pkg set dependencies.@binance/agentic-wallet=$lb >/dev/null 2>&1; out="$out baw $rb 新版自检失败已回滚到 $lb;"; fi
 fi
 echo "${out:-全部已是最新}"

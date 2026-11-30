@@ -13,7 +13,7 @@ fi
 if [ "$FP_OK" = 0 ]; then
 python3 - <<'P'
 import subprocess
-subprocess.Popen(['bash','-c','cd $AIDBOT_DATA/fairmint && timeout 900 python3 fastprogress.py --daemon --loop 840 --every 20 >> ../discover_out/fp_daemon.log 2>&1'], start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+subprocess.Popen(['bash','-c','cd $AIDBOT_DATA/fairmint && timeout 2700 python3 fastprogress.py --daemon --loop 2640 --every 20 >> ../discover_out/fp_daemon.log 2>&1'], start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 P
 sleep 3
 echo "{\"daemon\":\"started\",\"pid\":$(cat ../discover_out/fp_daemon.pid 2>/dev/null || echo null)}"
@@ -26,7 +26,7 @@ if [ "$hb" -ge 120 ]; then
   [ -n "$pid" ] && [ "$hb" -lt 999 ] && kill "$pid" 2>/dev/null && sleep 1
   python3 - <<'P'
 import subprocess
-subprocess.Popen(['bash','-c','cd $AIDBOT_DATA && timeout 900 python3 possell.py --daemon --loop 840 --every 20 >> discover_out/possell_daemon.log 2>&1'], start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+subprocess.Popen(['bash','-c','cd $AIDBOT_DATA && timeout 2700 python3 possell.py --daemon --loop 2640 --every 20 >> discover_out/possell_daemon.log 2>&1'], start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 P
   echo '{"possell_daemon":"started"}'
 else echo "{\"possell_daemon\":\"running\",\"heartbeat_age_s\":$hb}"; fi

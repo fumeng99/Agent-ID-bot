@@ -9,30 +9,9 @@ args = sys.argv[1:]; label = args[-1]; tok = args[0].lower()
 D = os.path.dirname(os.path.abspath(__file__))
 lk = open(f'/tmp/sell_{tok[2:10]}.lock', 'w')
 fcntl.flock(lk, fcntl.LOCK_EX)  # 排队，不并发
-# 2026-11-23：卖出前先过可卖性闸。命中判死缓存（discover_out/unsellable.json）直接退出，不烧 gas。
-try:
-    sys.path.insert(0, D)
-    from sellguard import unsellable
-    _why = unsellable(tok)
-    if _why:
-        print(json.dumps({'skip': 'unsellable_cached', 'token': tok, 'why': str(_why)[:120]}, ensure_ascii=False), flush=True)
-        sys.exit(0)
-except Exception as _e:
-    print('sellguard unavailable: %s' % _e, flush=True)
 waits = [5, 15, 30, 60]
-# 2026-11-23：带税/多档池的代币在固定 8% 滑点下可能预演失败；失败后逐级放宽到 15% 和 auto
-SLIP_LADDER = ['8', '15', 'auto']
-def _with_slip(argv, slip):
-    out = list(argv)
-    if '--slip' in out:
-        out[out.index('--slip') + 1] = slip
-    else:
-        out += ['--slip', slip]
-    return out
 for i in range(5):
-    slip = SLIP_LADDER[min(i // 2, len(SLIP_LADDER) - 1)]
-    r = subprocess.run(['python3', os.path.join(D, 'fast_sell.py')] + _with_slip(args, slip),
-                       capture_output=True, text=True, cwd=D)
+    r = subprocess.run(['python3', os.path.join(D, 'fast_sell.py')] + args, capture_output=True, text=True, cwd=D)
     out = r.stdout + r.stderr; print(out, flush=True)
     ok = False; limited = False
     for ln in out.splitlines():
