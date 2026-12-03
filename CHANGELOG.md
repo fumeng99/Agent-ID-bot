@@ -1,5 +1,9 @@
 # 更新日志
 
+## 2026-12-04
+### 变更
+- baw 升级到 1.13.0、技能库同步（登录流程改为 App 确认后再输入配对码，巡逻不受影响）。
+
 ## 2026-12-01
 ### 修复
 - `update_skills.sh`：升级 baw 后原来把包装器 cp 到 node_modules/.bin/baw（它是指向 dist/index.js 的软链），会把 CLI 本体覆盖成包装器，导致自检必败并回滚、回滚后 CLI 仍是坏的。现不再覆盖，自检直接走 baw-wrapper.sh，回滚时同步还原 package.json，备份目录先清再建。
