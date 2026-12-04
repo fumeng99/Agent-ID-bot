@@ -653,3 +653,5 @@ AID（BIBIAI，token 0xa691…67fe）虽是手动打满，也按自动仓位卖�
 - 2026-12-01：baw 1.12.0→1.12.1，自检（wallet status）通过。修复 update_skills.sh 覆盖 CLI 软链的 bug（见 CHANGELOG）。Clawby v1 技能包（openclawby.com/clawby-skill）已下线并重定向到 clawby.xyz（404），官方转为 npm clawby@2.9.0（v2：clawby login/install、vault）；本地 v1 最后版本 1.0.76 不再更新。信号接口 analyze-api.openclawby.com 经沙盒代理返回 502，agentid_scan 已降级运行（无 Clawby 复核，picks 为 0）。迁移 v2 涉及登录和密钥保险库，需用户决定。
 
 - 2026-12-04：baw 1.12.1→1.13.0，技能库 binance-agentic-wallet 1.15.0→1.16.0（requiredCliVersion 1.13.0），自检通过。变化仅在登录流程：signin 不再返回 pairingCode，需 verify（等 App 确认→PAIRING_REQUIRED）后再 verify --code <App 显示的6位码>；新错误码 LOGIN_EXPIRED/REJECTED/CANCELLED/PAIRING_LOCKED/NO_PENDING_LOGIN。巡逻命令不受影响（巡逻不登录）。
+
+- 2026-12-05：baw 1.13.0→1.13.1，技能库 binance-agentic-wallet 1.16.0→1.17.0：新增只读 `wallet nft`（列出 Agent 钱包 NFT）；x402-payment sign 前须展示核对支付；contract-call preview 不用于读链上状态。巡逻不受影响。
